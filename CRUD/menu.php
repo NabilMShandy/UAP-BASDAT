@@ -1,14 +1,14 @@
 <?php
-include 'koneksi.php';
+include '../main/koneksi.php';
 
-$data = mysqli_query($conn, "SELECT * FROM staff");
+$data = mysqli_query($conn, "SELECT * FROM menu");
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../main/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -31,12 +31,12 @@ $data = mysqli_query($conn, "SELECT * FROM staff");
 
         <div class="mb-4">
             <h3 class="fw-bold">Sistem Informasi Manajemen Restoran</h3>
-            <strong class="style=" font-weight: bold;">Restoran Senopati</strong>
+            <strong style="font-weight: bold;">Restoran Senopati</strong>
             <hr>
             <div class="mb-3">
-                <a href="staff.php" class="btn btn-primary active">Staff</a>
+                <a href="staff.php" class="btn btn-outline-primary">Staff</a>
                 <a href="stok_bahan.php" class="btn btn-outline-primary">Stok Bahan</a>
-                <a href="menu.php" class="btn btn-outline-primary">Menu</a>
+                <a href="menu.php" class="btn btn-primary active">Menu</a>
             </div>
         </div>
 
@@ -48,23 +48,34 @@ $data = mysqli_query($conn, "SELECT * FROM staff");
                 <table id="Table" class="table table-bordered table-striped table-hover align-middle">
                     <thead class="table-dark">
                         <tr>
-                            <th>ID Staff</th>
-                            <th>Nama Staff</th>
-                            <th>Username</th>
-                            <th>Role</th>
+                            <th>ID Menu</th>
+                            <th>Nama Menu</th>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                            <th>Stok Menu</th>
+                            <th>Update</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php while ($row = mysqli_fetch_assoc($data)) { ?>
                             <tr>
-                                <td><?= $row['id_staff']; ?></td>
-                                <td><?= $row['nama_staff']; ?></td>
-                                <td><?= $row['username']; ?></td>
-                                <td><?= $row['role']; ?></td>
+                                <td><?= $row['id_menu']; ?></td>
+                                <td><?= $row['nama_menu']; ?></td>
+                                <td><?= $row['kategori']; ?></td>
+                                <td><?= $row['harga']; ?></td>
+                                <td><?= $row['stok_menu']; ?></td>
+                                <td>
+                                    <a href="edit_menu.php?id=<?= $row['id_menu']; ?>"
+                                        class="btn btn-sm btn-warning">Update</a>
+                                    <a href="proses_delete_menu.php?id=<?= $row['id_menu']; ?>"
+                                        class="btn btn-sm btn-danger ms-2"
+                                        onclick="return confirm('Yakin hapus?')">Hapus</a>
+                                </td>
                             </tr>
                         <?php } ?>
                     </tbody>
                 </table>
+                <a href="tambah_menu.php" class="btn btn-success mt-3">Tambah Menu</a>
             </div>
         </div>
     </div>

@@ -1,0 +1,42 @@
+body{
+    background-image: url('./senopati.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+h3 {
+    color: #7c4700 !important
+}
+
+strong{
+    color:rgb(255, 255, 255) !important
+}
+
+.card-header{
+    background-color: #7c4700 !important;
+}
+
+.btn-primary{
+    background-color: #7c4700 !important;
+    border-color: #7c4700 !important;
+}
+
+.btn-outline-primary{
+    color:white !important;
+    border-color: #7c4700 !important;
+}
+
+.btn-outline-primary:hover{
+    background-color: #7c4700 !important;
+    color: whitesmoke !important
+}
+
+.table-dark,
+.table-dark th,
+.table-dark td,
+.table-dark thead{
+    background-color: #7c4700 !important;
+    border-color: b98035 !important;
+    color: white !important;
+}

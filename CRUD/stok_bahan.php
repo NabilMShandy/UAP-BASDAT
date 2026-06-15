@@ -1,14 +1,14 @@
 <?php
-include 'koneksi.php';
+include '../main/koneksi.php';
 
-$data = mysqli_query($conn, "SELECT * FROM menu");
+$data = mysqli_query($conn, "SELECT * FROM stok_bahan");
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../main/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -35,8 +35,8 @@ $data = mysqli_query($conn, "SELECT * FROM menu");
             <hr>
             <div class="mb-3">
                 <a href="staff.php" class="btn btn-outline-primary">Staff</a>
-                <a href="stok_bahan.php" class="btn btn-outline-primary">Stok Bahan</a>
-                <a href="menu.php" class="btn btn-primary active">Menu</a>
+                <a href="stok_bahan.php" class="btn btn-primary active">Stok Bahan</a>
+                <a href="menu.php" class="btn btn-outline-primary">Menu</a>
             </div>
         </div>
 
@@ -48,25 +48,37 @@ $data = mysqli_query($conn, "SELECT * FROM menu");
                 <table id="Table" class="table table-bordered table-striped table-hover align-middle">
                     <thead class="table-dark">
                         <tr>
-                            <th>ID Menu</th>
-                            <th>Nama Menu</th>
-                            <th>Kategori</th>
-                            <th>Harga</th>
-                            <th>Stok Menu</th>
+                            <th>ID Stok</th>
+                            <th>Nama Bahan</th>
+                            <th>Jumlah Stok</th>
+                            <th>Satuan</th>
+                            <th>Tanggal Update</th>
+                            <th>ID Staff</th>
+                            <th>Update</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php while ($row = mysqli_fetch_assoc($data)) { ?>
                             <tr>
-                                <td><?= $row['id_menu']; ?></td>
-                                <td><?= $row['nama_menu']; ?></td>
-                                <td><?= $row['kategori']; ?></td>
-                                <td><?= $row['harga']; ?></td>
-                                <td><?= $row['stok_menu']; ?></td>
+                                <td><?= $row['id_stok']; ?></td>
+                                <td><?= $row['nama_bahan']; ?></td>
+                                <td><?= $row['jumlah_stok']; ?></td>
+                                <td><?= $row['satuan']; ?></td>
+                                <td><?= $row['tanggal_update']; ?></td>
+                                <td><?= $row['id_staff']; ?></td>
+                                <td>
+                                    <a href="edit_stok_bahan.php?id=<?= $row['id_stok']; ?>"
+                                        class="btn btn-sm btn-warning ms-2">Update</a>
+                                    <a href="proses_delete_stok.php?id=<?= $row['id_stok']; ?>"
+                                        class="btn btn-sm btn-danger ms-2"
+                                        onclick="return confirm('Yakin hapus?')">Hapus</a>
+                                </td>
+                                </td>
                             </tr>
                         <?php } ?>
                     </tbody>
                 </table>
+                <a href="tambah_stok_bahan.php" class="btn btn-success mt-3">Tambah Stok Bahan</a>
             </div>
         </div>
     </div>

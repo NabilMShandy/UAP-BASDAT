@@ -1,0 +1,46 @@
+<?php
+include '../main/koneksi.php';
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../main/style.css">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h3>Tambah Data Menu</h3>
+    <div class="card">
+        <div class="card-body">
+            <form method="POST" action="proses_tambah_menu.php">
+                <div class="mb-3">
+                    <label>Nama Menu</label>
+                    <input type="text" name="nama_menu" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Kategori</label>
+                    <input type="text" name="kategori" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Harga</label>
+                    <input type="text" name="harga" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Stok Menu</label>
+                    <input type="text" name="stok_menu" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>id staff</label>
+                    <input type="text" name="id_staff" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <a href="staff.php" class="btn btn-secondary">Batal</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

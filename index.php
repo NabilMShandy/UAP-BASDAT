@@ -1,4 +1,3 @@
 <?php
-header("location: staff.php");
+header("location: CRUD/staff.php");
 exit;
-?>

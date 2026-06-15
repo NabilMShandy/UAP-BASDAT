@@ -1,14 +1,14 @@
 <?php
-include 'koneksi.php';
+include '../main/koneksi.php';
 
-$data = mysqli_query($conn, "SELECT * FROM stok_bahan");
+$data = mysqli_query($conn, "SELECT * FROM staff");
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../main/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -31,15 +31,14 @@ $data = mysqli_query($conn, "SELECT * FROM stok_bahan");
 
         <div class="mb-4">
             <h3 class="fw-bold">Sistem Informasi Manajemen Restoran</h3>
-            <strong style="font-weight: bold;">Restoran Senopati</strong>
+            <strong class="style=" font-weight: bold;>Restoran Senopati</strong>
             <hr>
             <div class="mb-3">
-                <a href="staff.php" class="btn btn-outline-primary">Staff</a>
-                <a href="stok_bahan.php" class="btn btn-primary active">Stok Bahan</a>
+                <a href="staff.php" class="btn btn-primary active">Staff</a>
+                <a href="stok_bahan.php" class="btn btn-outline-primary">Stok Bahan</a>
                 <a href="menu.php" class="btn btn-outline-primary">Menu</a>
             </div>
         </div>
-
         <div class="card shadow">
             <div class="card-header">
                 <strong>Dashboard</strong>
@@ -48,27 +47,32 @@ $data = mysqli_query($conn, "SELECT * FROM stok_bahan");
                 <table id="Table" class="table table-bordered table-striped table-hover align-middle">
                     <thead class="table-dark">
                         <tr>
-                            <th>ID Stok</th>
-                            <th>Nama Bahan</th>
-                            <th>Jumlah Stok</th>
-                            <th>Satuan</th>
-                            <th>Tanggal Update</th>
                             <th>ID Staff</th>
+                            <th>Nama Staff</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Update</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php while ($row = mysqli_fetch_assoc($data)) { ?>
                             <tr>
-                                <td><?= $row['id_stok']; ?></td>
-                                <td><?= $row['nama_bahan']; ?></td>
-                                <td><?= $row['jumlah_stok']; ?></td>
-                                <td><?= $row['satuan']; ?></td>
-                                <td><?= $row['tanggal_update']; ?></td>
                                 <td><?= $row['id_staff']; ?></td>
+                                <td><?= $row['nama_staff']; ?></td>
+                                <td><?= $row['username']; ?></td>
+                                <td><?= $row['role']; ?></td>
+                                <td>
+                                    <a href="edit_staff.php?id=<?= $row['id_staff']; ?>"
+                                        class="btn btn-sm btn-warning">Update</a>
+                                    <a href="proses_delete_staff.php?id=<?= $row['id_staff']; ?>"
+                                        class="btn btn-sm btn-danger ms-2"
+                                        onclick="return confirm('Yakin hapus?')">Hapus</a>
+                                </td>
                             </tr>
                         <?php } ?>
                     </tbody>
                 </table>
+                <a href="tambah_staff.php" class="btn btn-success mt-3">Tambah Staff</a>
             </div>
         </div>
     </div>
